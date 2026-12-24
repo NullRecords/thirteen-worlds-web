@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Calendar · Thirteen Worlds</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <a class="brand" href="./"><i></i>Thirteen Worlds</a>
+    <nav>
+      <a href="./">Overview</a><button id="sync">iCalendar ↗</button
+      ><button class="accent" id="new">＋ Event</button>
+    </nav>
+  </header>
+  <main>
+    <section id="scene" class="hero">
+      <div class="over" id="chapter"></div>
+      <h1 id="world"></h1>
+      <div id="range"></div>
+      <select aria-label="Choose universe" id="theme"></select>
+    </section>
+    <section class="bar">
+      <button id="prev" aria-label="Previous month">‹</button
+      ><select id="month" aria-label="Month"></select
+      ><input
+        type="number"
+        aria-label="Year"
+        id="year"
+        min="1000"
+        max="9998"
+      /><button id="next" aria-label="Next month">›</button
+      ><button id="today">Today</button
+      ><label class="jump"
+        >Go to <input id="jump" type="date" min="1000-01-01" max="9998-12-31"
+      /></label>
+    </section>
+    <div class="layout">
+      <div>
+        <div id="grid"></div>
+        <div id="extra"></div>
+        <p class="hint">
+          Weekdays follow the 13-month calendar. Each month begins on Sunday.
+          Smaller dates follow the Gregorian calendar.
+        </p>
+      </div>
+      <aside>
+        <div class="over">Terran date</div>
+        <h2 id="actual"></h2>
+        <p id="fiction"></p>
+        <div id="events"></div>
+        <button id="add">＋ Add event</button>
+        <p class="hint">
+          Events stay in this browser. Export a copy before clearing site data.
+        </p>
+      </aside>
+    </div>
+    <footer>
+      NullRecords &nbsp; / &nbsp; Thirteen Worlds
+      <a href="./#print">Print downloads ↓</a
+      ><a href="./#how">How dates work</a>
+    </footer>
+  </main>
+  <dialog id="editor">
+    <form id="entry">
+      <div class="over">Personal calendar</div>
+      <h2 id="editTitle">New event</h2>
+      <label
+        >Title<input
+          id="title"
+          required
+          maxlength="300"
+          placeholder="Event title"
+      /></label>
+      <label
+        >Earth date<input
+          type="date"
+          required
+          id="date"
+          min="1000-01-01"
+          max="9998-12-31"
+      /></label>
+      <label><input type="checkbox" id="full" checked /> All day</label
+      ><label id="endDate"
+        >Last day<input id="last" type="date" max="9998-12-31"
+      /></label>
+      <div id="times" hidden>
+        <label>Local start time<input type="time" id="time" /></label
+        ><label>Local end<input type="datetime-local" id="end" /></label>
+      </div>
+      <label>Notes<textarea id="notes" rows="3"></textarea></label>
+      <p role="alert" id="error"></p>
+      <div class="actions">
+        <button type="button" id="remove">Delete</button
+        ><button type="button" data-close>Cancel</button
+        ><button class="accent">Save event</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="transfer">
+    <div class="over">Calendar files</div>
+    <h2>iCalendar</h2>
+    <p>
+      Download a snapshot for Apple Calendar, Google Calendar or Outlook. Files
+      do not sync automatically.
+    </p>
+    <button id="personal">Export my events</button>
+    <button id="annual">Export themed year</button>
+    <p class="hint">
+      A themed year has one all-day event per date. Import it into a separate
+      calendar to keep it easy to remove.
+    </p>
+    <label
+      >Import an .ics file<input
+        id="file"
+        type="file"
+        accept=".ics,text/calendar"
+    /></label>
+    <p class="hint">
+      Imports titles, dates, times and notes. Repeating events, unsupported time
+      zones and duplicate IDs are skipped.
+    </p>
+    <p role="status" id="status"></p>
+    <div class="actions">
+      <button id="accept" hidden>Import</button><button data-close>Done</button>
+    </div>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</html>

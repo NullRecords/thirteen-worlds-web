@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta
+    name="description"
+    content="Explore 13 months of 28 days each. Plan events across five illustrated universes and export them to your calendar."
+  /><title>Thirteen Worlds · A calendar by NullRecords</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <a class="brand" href="./"><i></i>Thirteen Worlds</a>
+    <nav>
+      <a href="#how">How it works</a><a href="#print">Downloads</a
+      ><button class="accent" onclick="location.href = 'calendar.html'">
+        Open calendar ↗
+      </button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero landing">
+      <div class="over">A NullRecords calendar</div>
+      <h1>One year.<br />Thirteen worlds.</h1>
+      <p>
+        Every month starts on Sunday. Every date has an Earth counterpart.
+        Choose a universe and plan your next four weeks.
+      </p>
+      <a class="cta" href="calendar.html">Explore the calendar →</a
+      ><a class="print-shortcut" href="#print">Download print editions ↓</a>
+    </section>
+    <section class="section">
+      <div class="over">Five illustrated editions</div>
+      <h2>Choose your universe</h2>
+      <p>
+        Each month brings a new landscape. Switch worlds whenever you like. Your
+        events travel with you.
+      </p>
+      <div class="cards" id="cards"></div>
+    </section>
+    <section id="how" class="section explainer">
+      <div>
+        <div class="over">How it works</div>
+        <h2>Four weeks, every month</h2>
+        <p>
+          Count 13 months of 28 days. December 31 is Year Day in ordinary years.
+          In leap years, December 30 is Year Day and December 31 is Leap Day.
+          Both sit outside the weekly cycle.
+        </p>
+        <p>
+          World weekdays are fictional. The event panel shows the actual Earth
+          weekday and date. On January 1, 2027, Galactic Sunday falls on Earth
+          Friday.
+        </p>
+      </div>
+      <div>
+        <div class="over">iCalendar files</div>
+        <h2>Keep your Earth plans</h2>
+        <p>
+          Choose a day to add an event. Import one-time events from an .ics file
+          or export your events for Apple Calendar, Outlook and Google Calendar.
+        </p>
+        <p>
+          No account needed. Events live in this browser on this device. Export
+          a backup to take them with you. Files are snapshots and do not sync.
+        </p>
+        <a href="calendar.html">Start planning →</a>
+      </div>
+    </section>
+    <section id="print" class="section explainer">
+      <img
+        class="showcase"
+        src="print.png"
+        alt="A three-color circular calendar with rotating concentric rings and interchangeable year tiles"
+      />
+      <div>
+        <div class="over">Print editions • Star Wars</div>
+        <h2>Print your calendar</h2>
+        <p>
+          Choose a paper PDF or a Bambu Studio 3MF. Each 3MF uses one P1S plate
+          with midnight blue, gold and ivory PLA.
+        </p>
+        <div class="edition">
+          <div>
+            <b>Perpetual 1</b><small>Two rotating rings · 2 PDF pages</small>
+          </div>
+          <a
+            download
+            href="downloads/perpetual.pdf"
+            aria-label="Download Perpetual 1 PDF"
+            >PDF ↓</a
+          ><a
+            download
+            href="downloads/perpetual.3mf"
+            aria-label="Download Perpetual 1 3MF"
+            >3MF ↓</a
+          >
+        </div>
+        <div class="edition">
+          <div>
+            <b>Perpetual 2</b
+            ><small>Includes Terran date rings · 2 PDF pages</small>
+          </div>
+          <a
+            download
+            href="downloads/perpetual-terran.pdf"
+            aria-label="Download Perpetual 2 PDF"
+            >PDF ↓</a
+          ><a
+            download
+            href="downloads/perpetual-terran.3mf"
+            aria-label="Download Perpetual 2 3MF"
+            >3MF ↓</a
+          >
+        </div>
+        <div class="edition">
+          <div>
+            <b>2027 grid</b
+            ><small>Sunday start with Earth dates · 14 PDF pages</small>
+          </div>
+          <a
+            download
+            href="downloads/grid-2027.pdf"
+            aria-label="Download 2027 grid PDF"
+            >PDF ↓</a
+          ><a
+            download
+            href="downloads/grid-2027.3mf"
+            aria-label="Download 2027 grid 3MF"
+            >3MF ↓</a
+          >
+        </div>
+        <p>
+          <a class="cta" href="downloads/thirteen-worlds.zip" download
+            >Download all six files · ZIP (4.5 MB)</a
+          >
+        </p>
+        <small
+          >Open 3MFs as projects to keep the color settings. Slicer verified.
+          Physical fit remains untested.</small
+        >
+      </div>
+    </section>
+    <footer>
+      NullRecords / Independent fan project. Unofficial and unaffiliated with
+      the franchises shown.<a href="calendar.html">Calendar ↗</a>
+    </footer>
+  </main>
+  <script type="module">
+    import { themes } from "./worlds.js";
+    themes.forEach((name, i) => {
+      const a = document.createElement("a");
+      a.href = "calendar.html?theme=" + i;
+      a.className = "card";
+      a.innerHTML =
+        '<img alt="" src="art/' +
+        i +
+        "-" +
+        [0, 1, 2, 0, 0][i] +
+        '.svg"><span>' +
+        name +
+        " ↗</span>";
+      document.querySelector("#cards").append(a);
+    });
+  </script>
+</html>
