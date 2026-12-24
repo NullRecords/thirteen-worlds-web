@@ -1,3 +1,4 @@
+/* Copyright 2026 NullRecords | SPDX-License-Identifier: GPL-3.0-only */
 import { themes, worlds, dates, galactic } from "./worlds.js";
 import {
   dayName,

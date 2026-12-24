@@ -1,3 +1,4 @@
+/* Copyright 2026 NullRecords | SPDX-License-Identifier: GPL-3.0-only */
 import ICAL from "./vendor/ical.js";
 import { dates, iso } from "./worlds.js";
 export const nextDate = (key) => iso(new Date(Date.parse(key) + 86400000));

@@ -1,3 +1,4 @@
+/* Copyright 2026 NullRecords | SPDX-License-Identifier: GPL-3.0-only */
 export const worlds = {
   "Star Wars":
     "Tatooine|Naboo|Coruscant|Kamino|Alderaan|Kashyyyk|Mustafar|Geonosis|Yavin|Hoth|Dagobah|Bespin|Endor",
