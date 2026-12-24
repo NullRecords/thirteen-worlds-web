@@ -647,3 +647,17 @@ footer {
     width: 100%;
   }
 }
+
+.print-order {
+  display: block;
+  padding: .85rem 1rem;
+  background: #101923;
+  color: #f6f7fb;
+  font: 500 .94rem/1.55 system-ui, sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.hero .print-order { margin-top: 1.2rem; width: fit-content; text-align: left; }
+.print-order strong { color: #ffd16a; }
+.print-order small { color: #cad4e0; }
+.print-order:hover, .print-order:focus-visible { text-decoration: underline; }
